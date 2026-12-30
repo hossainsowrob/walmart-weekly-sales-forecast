@@ -1,46 +1,42 @@
-# Walmart Weekly Sales Forecast (2012–2027)
+# Walmart Weekly Sales Forecast
 
-## Project Summary
-This project was created to demonstrate how historical retail sales data  (**I used data from 2010-2012**)can be used to forecast future demand and support business planning decisions. The focus was on building an end‑to‑end workflow that combines Python‑based forecasting with clear, stakeholder‑friendly visualization in Power BI.
+A Python (Prophet) forecast with a Power BI dashboard, built on Walmart's public weekly sales data from February 2010 to October 2012.
 
-## Project Outcome
-- Built a Prophet‑based weekly sales forecasting model using historical Walmart data  
-- Generated sales projections extending through 2027  
-- Designed an interactive Power BI dashboard to visualize trends, seasonality, and forecasted demand
-  
-## Business Impact
-The results of this project can support:
-- **Inventory planning** by anticipating high‑demand periods  
-- **Staffing decisions** by aligning labor with forecasted sales  
-- **Strategic planning** through better visibility into long‑term demand trends  
+**Scope:** one store and department (Store 1, Department 1), not all of Walmart.
 
-## This approach reflects how forecasting is commonly used in retail and supply‑chain analytics.
+## How accurate is it?
 
--This project analyzes historical Walmart weekly sales data (2010–2012) to forecast demand through 2027.
--The results are visualized in an interactive Power BI dashboard to support inventory and staffing planning decisions.
+I hid the last 26 weeks of real sales, forecast them, and compared the result with what happened.
 
-**Tools Used:** Python (Pandas, Prophet), Power BI
+| Method | Average miss per week | Average miss (% of sales) |
+|---|---|---|
+| Prophet | $1,560 | 8.5% |
+| Same week last year | $1,413 | 7.7% |
 
-## Main Deliverables
-- ✅ Interactive Power BI Dashboard (primary output)
-- ✅ Python notebooks for data cleaning, analysis, and forecasting
-- ✅ Cleaned dataset used for modeling (no raw data included)
+![Forecast vs actual](forecast_vs_actual.png)
 
+**What I learned:** the model was close, but simply reusing last year's sales was slightly better. With under three years of history, Prophet had little to learn beyond the yearly pattern. For this department I would start with the simple method and only switch if a model beats it.
 
-<h2>Power BI Dashboard Preview</h2>
+Notebook: `forecast_accuracy_check.ipynb`
 
-<h3>Sales Performance Overview (Actuals)</h3>
-<img src="https://raw.githubusercontent.com/hossainsowrob/walmart-weekly-sales-forecast/main/powerbi_file%20%26%20dashboard/sale_overview.png" width="900"/>
+## Dashboard
 
-<h3>Weekly Sales Forecast Through 2027</h3>
-<img src="https://raw.githubusercontent.com/hossainsowrob/walmart-weekly-sales-forecast/main/powerbi_file%20%26%20dashboard/forecast_till2027.png" width="900"/>
+![Sales overview](https://raw.githubusercontent.com/hossainsowrob/walmart-weekly-sales-forecast/main/powerbi_file%20%26%20dashboard/sale_overview.png)
 
+## Limitations
 
+- **The forecast to 2027 is an illustration, not a planning number.** It stretches less than three years of data across 15 years. I would only trust the first few months.
+- It does not include holidays, promotions, or price changes as inputs.
+- It has only been tested on one department.
 
-## Files Included
+## Next steps
 
-- **Power BI Dashboard (.pbix)**  
-  Download: https://raw.githubusercontent.com/hossainsowrob/walmart-weekly-sales-forecast/main/powerbi_file%20%26%20dashboard/Walmart%20sales%20forecast%20project.pbix
-- Python cleaning,forecasting notebooks (Prophet-based)
-- Dashboard screenshots for quick preview
-- The full Walmart dataset(421571 rows) csv file Zip
+Test more departments, add holidays, and repeat the test over several time periods.
+
+## Files
+
+- `python_notebook_file/`: data cleaning, exploration, and forecasting notebooks
+- `powerbi_file & dashboard/`: Power BI file and screenshots
+- `Data_files/`: forecast output
+
+**Tools:** Python (pandas, Prophet), Power BI
